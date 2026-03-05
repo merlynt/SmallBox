@@ -12,14 +12,13 @@ namespace Tienda.Models
         [StringLength(50)]
         public string NombreSucursal { get; set; }
 
-        [Required]
-        public Departamento Departamento { get; set; }
 
         [Required]
         public int DepartamentoId { get; set; }
 
         [ForeignKey("DepartamentoId")]
 
+        public Departamento Departamento { get; set; }
         public ICollection<Envio> Envios { get; set; }
 
 

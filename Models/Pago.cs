@@ -11,7 +11,7 @@ namespace Tienda.Models
 
         [Required]
         [Column(TypeName = "decimal(12,2)")]
-        public decimal Monto_neto { get; set; }
+        public decimal MontoNeto { get; set; }
 
         [Required]
         [Column(TypeName = "decimal(12,2)")]
@@ -19,7 +19,7 @@ namespace Tienda.Models
 
         [Required]
         [Column(TypeName = "decimal(12,2)")]
-        public decimal Monto_total { get; set; }
+        public decimal MontoTotal { get; set; }
 
         [Required]
         [DataType(DataType.Date)]
@@ -29,10 +29,10 @@ namespace Tienda.Models
         public string MetodoPago { get; set; }
 
         [Required]
-        public Envio Envio { get; set; }
+        public int EnvioId { get; set; }
 
         [ForeignKey("EnvioId")]
-        public int EnvioId { get; set; }
+        public Envio Envio { get; set; }
 
         [Required]
         public int EstadosPagosId { get; set; }

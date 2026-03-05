@@ -22,37 +22,43 @@ namespace Tienda.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Tienda.Models.Cliente", b =>
+            modelBuilder.Entity("Tienda.Models.Categoria", b =>
                 {
-                    b.Property<int>("ClienteId")
+                    b.Property<int>("CategoriaId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ClienteId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CategoriaId"));
 
-                    b.Property<string>("Direccion")
+                    b.Property<string>("Descripcion")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Email")
+                    b.Property<string>("NombreCategoria")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("FechaRegistro")
-                        .HasColumnType("datetime2");
+                    b.HasKey("CategoriaId");
 
-                    b.Property<string>("Nombre")
+                    b.ToTable("Categorias");
+                });
+
+            modelBuilder.Entity("Tienda.Models.Departamento", b =>
+                {
+                    b.Property<int>("IdDepartamento")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdDepartamento"));
+
+                    b.Property<string>("NombreDepartamento")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("Telefono")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.HasKey("IdDepartamento");
 
-                    b.HasKey("ClienteId");
-
-                    b.ToTable("Clientes");
+                    b.ToTable("Departamentos");
                 });
 
             modelBuilder.Entity("Tienda.Models.Destinatario", b =>
@@ -63,7 +69,7 @@ namespace Tienda.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DestinatarioId"));
 
-                    b.Property<string>("Ciudad")
+                    b.Property<string>("Apellido")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
@@ -78,14 +84,14 @@ namespace Tienda.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("Pais")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
                     b.Property<string>("Telefono")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("email")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("DestinatarioId");
 
@@ -99,9 +105,6 @@ namespace Tienda.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EnvioId"));
-
-                    b.Property<int>("ClienteId")
-                        .HasColumnType("int");
 
                     b.Property<decimal>("Costo")
                         .HasColumnType("decimal(12,2)");
@@ -118,13 +121,21 @@ namespace Tienda.Migrations
                     b.Property<DateTime>("FechaEnvio")
                         .HasColumnType("datetime2");
 
-                    b.HasKey("EnvioId");
+                    b.Property<int>("SucursalId")
+                        .HasColumnType("int");
 
-                    b.HasIndex("ClienteId");
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("EnvioId");
 
                     b.HasIndex("DestinatarioId");
 
                     b.HasIndex("EstadoEnvioId");
+
+                    b.HasIndex("SucursalId");
+
+                    b.HasIndex("UsuarioId");
 
                     b.ToTable("Envios");
                 });
@@ -139,7 +150,8 @@ namespace Tienda.Migrations
 
                     b.Property<string>("Descripcion")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("NombreEstado")
                         .IsRequired()
@@ -151,6 +163,77 @@ namespace Tienda.Migrations
                     b.ToTable("EstadoEnvios");
                 });
 
+            modelBuilder.Entity("Tienda.Models.EstadosPago", b =>
+                {
+                    b.Property<int>("EstadoEnvioId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EstadoEnvioId"));
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("NombreEstado")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("EstadoEnvioId");
+
+                    b.ToTable("EstadoPagos");
+                });
+
+            modelBuilder.Entity("Tienda.Models.Pago", b =>
+                {
+                    b.Property<int>("pagoId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Comision")
+                        .HasColumnType("decimal(12,2)");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("EnvioId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EstadosPagosId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaModificacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("FechaPago")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("MetodoPago")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ModificadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("MontoNeto")
+                        .HasColumnType("decimal(12,2)");
+
+                    b.Property<decimal>("MontoTotal")
+                        .HasColumnType("decimal(12,2)");
+
+                    b.HasKey("pagoId");
+
+                    b.HasIndex("EstadosPagosId");
+
+                    b.ToTable("Pagos");
+                });
+
             modelBuilder.Entity("Tienda.Models.Paquete", b =>
                 {
                     b.Property<int>("PaqueteId")
@@ -158,6 +241,13 @@ namespace Tienda.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PaqueteId"));
+
+                    b.Property<int>("CategoriaId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Codigo")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("EnvioId")
                         .HasColumnType("int");
@@ -167,19 +257,123 @@ namespace Tienda.Migrations
 
                     b.HasKey("PaqueteId");
 
+                    b.HasIndex("CategoriaId");
+
                     b.HasIndex("EnvioId");
 
                     b.ToTable("Paquetes");
                 });
 
+            modelBuilder.Entity("Tienda.Models.Rol", b =>
+                {
+                    b.Property<int>("RolId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("RolId"));
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("NombreRol")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("RolId");
+
+                    b.ToTable("Roles");
+                });
+
+            modelBuilder.Entity("Tienda.Models.Sucursal", b =>
+                {
+                    b.Property<int>("SucursalId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SucursalId"));
+
+                    b.Property<int>("DepartamentoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("NombreSucursal")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("SucursalId");
+
+                    b.HasIndex("DepartamentoId");
+
+                    b.ToTable("Sucursales");
+                });
+
+            modelBuilder.Entity("Tienda.Models.Usuario", b =>
+                {
+                    b.Property<int>("UsuarioId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UsuarioId"));
+
+                    b.Property<string>("Apellido")
+                        .IsRequired()
+                        .HasMaxLength(45)
+                        .HasColumnType("nvarchar(45)");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Direccion")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(45)
+                        .HasColumnType("nvarchar(45)");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaModificacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ModificadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(45)
+                        .HasColumnType("nvarchar(45)");
+
+                    b.Property<int>("RolId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Telefono")
+                        .IsRequired()
+                        .HasMaxLength(45)
+                        .HasColumnType("nvarchar(45)");
+
+                    b.Property<string>("clave")
+                        .IsRequired()
+                        .HasMaxLength(45)
+                        .HasColumnType("nvarchar(45)");
+
+                    b.HasKey("UsuarioId");
+
+                    b.HasIndex("RolId");
+
+                    b.ToTable("Usuarios");
+                });
+
             modelBuilder.Entity("Tienda.Models.Envio", b =>
                 {
-                    b.HasOne("Tienda.Models.Cliente", "Cliente")
-                        .WithMany("Envios")
-                        .HasForeignKey("ClienteId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("Tienda.Models.Destinatario", "Destinatario")
                         .WithMany("Envios")
                         .HasForeignKey("DestinatarioId")
@@ -192,27 +386,95 @@ namespace Tienda.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Cliente");
+                    b.HasOne("Tienda.Models.Sucursal", "Sucursal")
+                        .WithMany("Envios")
+                        .HasForeignKey("SucursalId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Tienda.Models.Usuario", "Usuario")
+                        .WithMany("Envios")
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Destinatario");
 
                     b.Navigation("EstadoEnvio");
+
+                    b.Navigation("Sucursal");
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Tienda.Models.Pago", b =>
+                {
+                    b.HasOne("Tienda.Models.EstadosPago", "EstadoPago")
+                        .WithMany("Pagos")
+                        .HasForeignKey("EstadosPagosId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Tienda.Models.Envio", "Envio")
+                        .WithMany("Pagos")
+                        .HasForeignKey("pagoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Envio");
+
+                    b.Navigation("EstadoPago");
                 });
 
             modelBuilder.Entity("Tienda.Models.Paquete", b =>
                 {
+                    b.HasOne("Tienda.Models.Categoria", "Categoria")
+                        .WithMany("Paquetes")
+                        .HasForeignKey("CategoriaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("Tienda.Models.Envio", "Envio")
                         .WithMany("Paquetes")
                         .HasForeignKey("EnvioId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.Navigation("Categoria");
+
                     b.Navigation("Envio");
                 });
 
-            modelBuilder.Entity("Tienda.Models.Cliente", b =>
+            modelBuilder.Entity("Tienda.Models.Sucursal", b =>
                 {
-                    b.Navigation("Envios");
+                    b.HasOne("Tienda.Models.Departamento", "Departamento")
+                        .WithMany("Sucursales")
+                        .HasForeignKey("DepartamentoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Departamento");
+                });
+
+            modelBuilder.Entity("Tienda.Models.Usuario", b =>
+                {
+                    b.HasOne("Tienda.Models.Rol", "Rol")
+                        .WithMany("Usuarios")
+                        .HasForeignKey("RolId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Rol");
+                });
+
+            modelBuilder.Entity("Tienda.Models.Categoria", b =>
+                {
+                    b.Navigation("Paquetes");
+                });
+
+            modelBuilder.Entity("Tienda.Models.Departamento", b =>
+                {
+                    b.Navigation("Sucursales");
                 });
 
             modelBuilder.Entity("Tienda.Models.Destinatario", b =>
@@ -222,10 +484,32 @@ namespace Tienda.Migrations
 
             modelBuilder.Entity("Tienda.Models.Envio", b =>
                 {
+                    b.Navigation("Pagos");
+
                     b.Navigation("Paquetes");
                 });
 
             modelBuilder.Entity("Tienda.Models.EstadosEnvio", b =>
+                {
+                    b.Navigation("Envios");
+                });
+
+            modelBuilder.Entity("Tienda.Models.EstadosPago", b =>
+                {
+                    b.Navigation("Pagos");
+                });
+
+            modelBuilder.Entity("Tienda.Models.Rol", b =>
+                {
+                    b.Navigation("Usuarios");
+                });
+
+            modelBuilder.Entity("Tienda.Models.Sucursal", b =>
+                {
+                    b.Navigation("Envios");
+                });
+
+            modelBuilder.Entity("Tienda.Models.Usuario", b =>
                 {
                     b.Navigation("Envios");
                 });

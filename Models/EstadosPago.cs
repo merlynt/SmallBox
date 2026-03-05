@@ -11,7 +11,7 @@ namespace Tienda.Models
         [StringLength(50)]
         public string NombreEstado { get; set; }
 
-        [Required]
+        [StringLength(100)]
         public string Descripcion { get; set; }
 
         public ICollection<Pago> Pagos { get; set; }

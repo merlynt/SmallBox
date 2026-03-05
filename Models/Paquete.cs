@@ -15,6 +15,7 @@ namespace Tienda.Models
         public int EnvioId { get; set; }
 
         [ForeignKey("EnvioId")]
+        public Envio Envio { get; set; }
 
         [Required]
 
@@ -22,7 +23,6 @@ namespace Tienda.Models
 
         [ForeignKey("CategoriaId")]
 
-        public Envio Envio { get; set; }
         public Categoria Categoria { get; set; }
 
         [Required]
