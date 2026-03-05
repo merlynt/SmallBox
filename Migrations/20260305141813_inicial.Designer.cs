@@ -12,7 +12,7 @@ using Tienda.Data;
 namespace Tienda.Migrations
 {
     [DbContext(typeof(TiendaContext))]
-    [Migration("20260305121247_inicial")]
+    [Migration("20260305141813_inicial")]
     partial class inicial
     {
         /// <inheritdoc />
@@ -327,7 +327,6 @@ namespace Tienda.Migrations
                         .HasColumnType("nvarchar(45)");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Direccion")
@@ -347,7 +346,6 @@ namespace Tienda.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("ModificadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Nombre")

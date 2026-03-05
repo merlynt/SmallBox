@@ -1,0 +1,45 @@
+﻿@model IEnumerable<Tienda.Models.Usuario>
+
+<h2>Lista de usuarios</h2>
+
+<a asp-action="Create" class="btn btn-primary">Nuevo Usuario</a>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Email</th>
+            <th>Teléfono</th>
+            <th>Dirección</th>
+            <th>Rol</th>
+            <th>Creado Por</th>
+            <th>Fecha Registro</th>
+            <th>Modificado Por</th>
+            <th>Última Modif.</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var usuario in Model)
+        {
+            <tr>
+                <td>@usuario.Nombre</td>
+                <td>@usuario.Apellido</td>
+                <td>@usuario.Email</td>
+                <td>@usuario.Telefono</td>
+                <td>@usuario.Direccion</td>
+                <td>@usuario.RolId</td>
+                <td>@usuario.CreadoPor</td>
+                <td>@usuario.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@usuario.ModificadoPor</td>
+                <td>@(usuario.FechaModificacion?.ToString("dd/MM/yyyy HH:mm") ?? "Sin modificaciones")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@usuario.UsuarioId">Editar</a> |
+                    <a asp-action="Details" asp-route-id="@usuario.UsuarioId">Ver</a> |
+                    <a asp-action="Delete" asp-route-id="@usuario.UsuarioId">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

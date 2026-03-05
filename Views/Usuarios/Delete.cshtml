@@ -1,0 +1,17 @@
+﻿@model Tienda.Models.Usuario
+
+<h2>Eliminar Usuario</h2>
+
+<h4>¿Estás seguro que deseas eliminar esto?</h4>
+
+<div class="mt-3 mb-3">
+    <strong>@Model.Nombre @Model.Apellido</strong> - @Model.Email
+</div>
+
+<form asp-action="Delete">
+    @* Es fundamental usar el ID correcto para que el servidor sepa a quién borrar *@
+    <input type="hidden" asp-for="UsuarioId" />
+
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

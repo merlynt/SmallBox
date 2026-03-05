@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Tienda.Models.Interfaces;
 
 namespace Tienda.Models
@@ -34,20 +35,27 @@ namespace Tienda.Models
         [StringLength(100)]
         public string Direccion { get; set; }
 
-        [Required]
+        [ValidateNever]
 
         public ICollection<Envio> Envios { get; set; }
 
-        public Rol Rol { get; set; }
-        public int RolId { get; set; }
-
-        [ForeignKey("RolId")]
+        public Rol? Rol { get; set; }
 
         [Required]
+        [ForeignKey("RolId")]
 
-        public string CreadoPor { get; set; }
+        [ValidateNever]
+        public int RolId { get; set; }
+
+
+        [ValidateNever]
+        public string? CreadoPor { get; set; }
+
+        [ValidateNever]
         public DateTime FechaCreacion { get; set; }
-        public string ModificadoPor { get; set; }
+        [ValidateNever]
+        public string? ModificadoPor { get; set; }
+        [ValidateNever]
         public DateTime? FechaModificacion { get; set; }
     }
 }

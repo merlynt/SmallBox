@@ -324,7 +324,6 @@ namespace Tienda.Migrations
                         .HasColumnType("nvarchar(45)");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Direccion")
@@ -344,7 +343,6 @@ namespace Tienda.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("ModificadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Nombre")

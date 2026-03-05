@@ -130,9 +130,9 @@ namespace Tienda.Migrations
                     Telefono = table.Column<string>(type: "nvarchar(45)", maxLength: 45, nullable: false),
                     Direccion = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     RolId = table.Column<int>(type: "int", nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     FechaCreacion = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    ModificadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ModificadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     FechaModificacion = table.Column<DateTime>(type: "datetime2", nullable: true)
                 },
                 constraints: table =>
